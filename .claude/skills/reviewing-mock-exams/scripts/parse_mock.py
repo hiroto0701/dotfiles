@@ -25,7 +25,8 @@ FLAG_TERMS = ["既存の想定解", "唯一解とは断定", "旧想定", "採�
 
 
 def parse(path):
-    text = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
     title = re.search(r"(?m)^#\s+(.+)$", text)
     blocks = re.split(r"(?m)^(?=##\s+.*?問題\s*\d+)", text)[1:]
     qs = []
@@ -34,7 +35,7 @@ def parse(path):
         if not head:
             continue
         n = int(head.group(2))
-        body_q = re.search(r"(?m)^問題\s*\d+\s*[：:]\s*(.+)$", b)
+        body_q = re.search(r"(?ms)^問題\s*\d+\s*[：:]\s*(.+?)\s*(?=^###\s|\Z)", b)
         options = {}
         for m in re.finditer(r"(?m)^- \*\*([A-Z])\.\*\*\s*(?:[A-Z]\.\s*)?(.*)$", b):
             options[m.group(1)] = re.sub(r"\s*【[^】]*】\s*$", "", m.group(2)).strip()
@@ -52,16 +53,20 @@ def parse(path):
         flags = sorted({t for t in FLAG_TERMS if t in b})
         is_correct = sorted(correct) == sorted(mine_l) and bool(correct)
         qtext = body_q.group(1).strip() if body_q else ""
+        # The hash stays on the first line: sheets embed hashes made before the
+        # question kept its later lines, and a full-text hash would flag those
+        # questions as different on --prev and in build_quiz.py.
+        first_line = qtext.split("\n", 1)[0]
         q = {
             "n": n,
-            "h": hashlib.sha1(re.sub(r"\s+", "", qtext).encode("utf-8")).hexdigest()[:8],
+            "h": hashlib.sha1(re.sub(r"\s+", "", first_line).encode("utf-8")).hexdigest()[:8],
             "correct": correct,
             "mine": mine_l,
             "is_correct": is_correct,
             "multi": len(correct) > 1,
             "unanswered": not mine_l,
             "under_selected": len(correct) > 1 and 0 < len(mine_l) < len(correct),
-            "question": body_q.group(1).strip() if body_q else "",
+            "question": qtext,
             "options": options,
             "per_option": per_opt,
             "explanation": expl_t,
