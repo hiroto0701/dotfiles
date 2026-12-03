@@ -45,7 +45,7 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "S", "T", "O", "G", "C", "B", "R"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "S", "T", "M", "G", "C", "B", "O"]
 
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -148,21 +148,21 @@ on-mode-changed = []
     alt-shift-8 = 'move-node-to-workspace 8'
     alt-shift-9 = 'move-node-to-workspace 9'
 
-    # アプリ専用ワークスペース（S=Slack, T=Teams, O=Outlook, G=Ghostty, C=Claude, B=Bruno, R=Orca）
+    # アプリ専用ワークスペース（S=Slack, T=Teams, M=Outlook, G=Ghostty, C=Claude, B=Bruno, O=Orca）
     alt-s = 'workspace S'
     alt-t = 'workspace T'
-    alt-o = 'workspace O'
+    alt-m = 'workspace M'
     alt-g = 'workspace G'
     alt-c = 'workspace C'
     alt-b = 'workspace B'
-    alt-r = 'workspace R'
+    alt-o = 'workspace O'
     alt-shift-s = 'move-node-to-workspace S'
     alt-shift-t = 'move-node-to-workspace T'
-    alt-shift-o = 'move-node-to-workspace O'
+    alt-shift-m = 'move-node-to-workspace M'
     alt-shift-g = 'move-node-to-workspace G'
     alt-shift-c = 'move-node-to-workspace C'
     alt-shift-b = 'move-node-to-workspace B'
-    alt-shift-r = 'move-node-to-workspace R'
+    alt-shift-o = 'move-node-to-workspace O'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
@@ -199,7 +199,7 @@ run = 'move-node-to-workspace T'
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.Outlook'
-run = 'move-node-to-workspace O'
+run = 'move-node-to-workspace M'
 
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
@@ -215,7 +215,7 @@ run = 'move-node-to-workspace B'
 
 [[on-window-detected]]
 if.app-id = 'com.stablyai.orca'
-run = 'move-node-to-workspace R'
+run = 'move-node-to-workspace O'
 
 # Assign workspaces to monitors
 # 1-5: main monitor, 6-9: secondary (fallback to main if no external monitor)
@@ -231,8 +231,8 @@ run = 'move-node-to-workspace R'
     9 = ['secondary', 'main']
     S = ['secondary', 'main']
     T = ['secondary', 'main']
-    O = ['secondary', 'main']
+    M = ['secondary', 'main']
     G = ['secondary', 'main']
     C = ['secondary', 'main']
     B = ['secondary', 'main']
-    R = ['secondary', 'main']
+    O = ['secondary', 'main']
